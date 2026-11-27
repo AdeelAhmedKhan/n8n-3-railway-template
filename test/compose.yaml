@@ -1,0 +1,46 @@
+# Local parity mirror of the Railway template: two services, n8n plus
+# Postgres, wired the same way template.json wires them, with test-only
+# placeholder credentials.
+#
+# NOTE: local Docker is unavailable in the current environment, so this
+# file has NOT been run locally. It is a mirror for review and for
+# machines where Docker exists, not a tested artifact.
+#
+# Deliberate differences from the template: the mirror serves plain
+# HTTP on localhost, so N8N_SECURE_COOKIE is false here (the template
+# sets it true, behind Railway HTTPS); and the mirror keeps a named
+# volume for the data directory, which works under local Docker but
+# crash loops on Railway, where volumes mount root owned and the
+# template therefore carries no n8n volume. The variable set otherwise
+# matches the template as corrected by the 2026-11-23 Railway test.
+name: n8n-3-railway-test
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment: { POSTGRES_USER: n8n, POSTGRES_PASSWORD: testpw, POSTGRES_DB: n8n }
+    volumes: [pg:/var/lib/postgresql/data]
+  n8n:
+    image: n8nio/n8n:3.3.0
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: '5432'
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: n8n
+      DB_POSTGRESDB_PASSWORD: testpw
+      N8N_ENCRYPTION_KEY: test-encryption-key-placeholder-0000
+      N8N_HOST: localhost
+      N8N_PORT: '5678'
+      N8N_PROTOCOL: http
+      N8N_WEBHOOK_URL: http://localhost:5678/
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+      N8N_PROXY_HOPS: '1'
+      N8N_SECURE_COOKIE: 'false'
+      EXECUTIONS_DATA_PRUNE: 'true'
+      EXECUTIONS_DATA_MAX_AGE: '336'
+      EXECUTIONS_DATA_PRUNE_MAX_COUNT: '10000'
+      GENERIC_TIMEZONE: UTC
+    ports: ['127.0.0.1:5678:5678']
+    volumes: [n8ndata:/home/node/.n8n]
+    depends_on: [postgres]
+volumes: { pg: {}, n8ndata: {} }
