@@ -1,0 +1,12 @@
+n8n 3 on Railway — template configuration and documentation
+Copyright 2026 Adeel Ahmed Khan
+
+n8n is a product of n8n GmbH (https://github.com/n8n-io/n8n),
+distributed under the Sustainable Use License (fair-code). This
+repository contains no n8n code. The template only references the
+official public n8n Docker image (docker.n8n.io/n8nio/n8n) at the
+pinned tag recorded in N8N_VERSION, and provides Railway template
+configuration and documentation around it.
+
+n8n is a trademark of n8n GmbH. This template is a community project
+and is not made, endorsed or supported by n8n GmbH.
